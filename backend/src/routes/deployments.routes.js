@@ -1,0 +1,1 @@
+const express=require('express'); const db=require('../utils/jsonDb'); const {requireAuth}=require('../middleware/auth'); const router=express.Router(); router.use(requireAuth); router.get('/',(req,res)=>res.json({ok:true,deployments:db.read('deployments.json',[])})); module.exports=router;

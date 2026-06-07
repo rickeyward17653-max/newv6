@@ -1,0 +1,7 @@
+{
+  "id": "node-api",
+  "name": "Node API",
+  "type": "node",
+  "requiresDatabase": false,
+  "defaultStartCommand": "npm start"
+}

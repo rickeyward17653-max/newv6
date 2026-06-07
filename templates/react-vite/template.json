@@ -1,0 +1,8 @@
+{
+  "id": "react-vite",
+  "name": "React Vite",
+  "type": "node-build",
+  "description": "React Vite template",
+  "repoUrl": "https://github.com/example/react-vite.git",
+  "requiresDatabase": false
+}

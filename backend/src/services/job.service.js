@@ -1,0 +1,10 @@
+const fs=require('fs'); const path=require('path'); const {LOGS_DIR}=require('../config/paths'); const db=require('../utils/jsonDb');
+function all(){ return db.read('jobs.json',[]); }
+function save(job){ db.upsertArray('jobs.json',job,'id'); return job; }
+function create(type, title, payload={}){ const id='job_'+Date.now()+'_'+Math.random().toString(16).slice(2,8); const logFile=path.join(LOGS_DIR,'jobs',id+'.log'); fs.mkdirSync(path.dirname(logFile),{recursive:true}); const job={id,type,title,payload,status:'queued',progress:0,steps:[],logFile,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()}; return save(job); }
+function update(id, patch){ const jobs=all(); const i=jobs.findIndex(j=>j.id===id); if(i<0) return null; jobs[i]={...jobs[i],...patch,updatedAt:new Date().toISOString()}; db.write('jobs.json',jobs); return jobs[i]; }
+function append(id, line){ const job=all().find(j=>j.id===id); if(!job) return; fs.mkdirSync(path.dirname(job.logFile),{recursive:true}); fs.appendFileSync(job.logFile,`[${new Date().toISOString()}] ${line}\n`); }
+function step(id, title, status='running'){ const job=all().find(j=>j.id===id); if(!job) return; job.steps=job.steps||[]; job.steps.push({title,status,at:new Date().toISOString()}); job.progress=Math.min(95,(job.steps.length*10)); save(job); append(id,`${status.toUpperCase()} ${title}`); }
+function readLog(id){ const job=all().find(j=>j.id===id); if(!job) return ''; try{return fs.readFileSync(job.logFile,'utf8')}catch{return ''} }
+async function runJob(job, fn){ update(job.id,{status:'running',startedAt:new Date().toISOString(),progress:5}); try{ const result=await fn({job,log:(m)=>append(job.id,m),step:(m,s)=>step(job.id,m,s)}); update(job.id,{status:'success',progress:100,finishedAt:new Date().toISOString(),result}); append(job.id,'SUCCESS'); return result; } catch(e){ update(job.id,{status:'failed',error:String(e.message||e),finishedAt:new Date().toISOString()}); append(job.id,'FAILED '+String(e.stack||e)); throw e; } }
+module.exports={all,create,update,append,step,readLog,runJob};

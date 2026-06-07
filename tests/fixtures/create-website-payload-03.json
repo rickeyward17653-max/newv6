@@ -1,0 +1,12 @@
+{
+  "siteName": "test-site-3",
+  "repoUrl": "https://github.com/example/template.git",
+  "branch": "main",
+  "runtime": "auto",
+  "engine": "cyberpanel",
+  "domain": "test3.example.com",
+  "database": {
+    "mode": "none",
+    "type": "mysql"
+  }
+}

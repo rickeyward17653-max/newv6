@@ -1,0 +1,15 @@
+[Unit]
+Description=Multi Panel Pro Website
+After=network.target docker.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/multi-panel-pro/backend
+EnvironmentFile=/opt/multi-panel-pro/data/env
+ExecStart=/usr/bin/node src/server.js
+Restart=always
+RestartSec=3
+User=root
+
+[Install]
+WantedBy=multi-user.target

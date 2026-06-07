@@ -1,0 +1,19 @@
+{
+  "name": "multi-panel-pro-backend",
+  "version": "5.0.0",
+  "main": "src/server.js",
+  "scripts": {"start":"node src/server.js","check":"node --check src/server.js"},
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "compression": "^1.7.4",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "express-session": "^1.18.1",
+    "helmet": "^7.1.0",
+    "morgan": "^1.10.0",
+    "multer": "^2.0.2",
+    "uuid": "^11.0.3"
+  }
+}

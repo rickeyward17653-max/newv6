@@ -1,0 +1,8 @@
+{
+  "id": "woocommerce-store",
+  "name": "Woocommerce Store",
+  "type": "woocommerce",
+  "description": "WooCommerce starter",
+  "repoUrl": "https://github.com/example/woocommerce-store.git",
+  "requiresDatabase": true
+}

@@ -1,0 +1,8 @@
+{
+  "id": "static-landing",
+  "name": "Static Landing",
+  "type": "static",
+  "description": "Simple static landing",
+  "repoUrl": "https://github.com/example/static-landing.git",
+  "requiresDatabase": false
+}

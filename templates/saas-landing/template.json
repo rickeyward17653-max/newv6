@@ -1,0 +1,8 @@
+{
+  "id": "saas-landing",
+  "name": "Saas Landing",
+  "type": "node-build",
+  "description": "SaaS landing template",
+  "repoUrl": "https://github.com/example/saas-landing.git",
+  "requiresDatabase": false
+}

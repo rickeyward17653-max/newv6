@@ -1,0 +1,12 @@
+{
+  "siteName": "test-site-4",
+  "repoUrl": "https://github.com/example/template.git",
+  "branch": "main",
+  "runtime": "auto",
+  "engine": "docker",
+  "domain": "test4.example.com",
+  "database": {
+    "mode": "auto",
+    "type": "mysql"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "nextjs-saas",
+  "name": "Next.js SaaS",
+  "type": "nextjs",
+  "requiresDatabase": false,
+  "defaultBuildCommand": "npm run build",
+  "defaultStartCommand": "npm start"
+}

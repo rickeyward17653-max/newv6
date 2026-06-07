@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+APP=/opt/multi-panel-pro
+REPO_URL=${REPO_URL:-}
+[ -n "$REPO_URL" ] || { echo "REPO_URL required"; exit 1; }
+TS=$(date +%Y%m%d%H%M%S)
+REL="$APP/releases/update-$TS"
+BACK="$APP/backups/pre-update-$TS.tgz"
+mkdir -p "$APP/releases" "$APP/backups"
+tar -czf "$BACK" -C "$APP" data backend frontend scripts systemd 2>/dev/null || true
+git clone "$REPO_URL" "$REL"
+cd "$REL/backend"; npm install --omit=dev; node --check src/server.js
+cd "$REL/frontend"; npm install; npm run build
+OLD="$APP/releases/rollback-$TS"; mkdir -p "$OLD"; rsync -a "$APP/backend" "$APP/frontend" "$APP/scripts" "$APP/systemd" "$OLD/" 2>/dev/null || true
+rsync -a --delete "$REL/backend" "$APP/"; rsync -a --delete "$REL/frontend" "$APP/"; rsync -a "$REL/scripts" "$APP/" || true; rsync -a "$REL/systemd" "$APP/" || true; rsync -a --delete "$REL/templates" "$APP/" || true
+rm -rf "$APP/backend/public"; mkdir -p "$APP/backend/public"; rsync -a "$REL/frontend/dist/" "$APP/backend/public/"
+systemctl daemon-reload; systemctl restart multi-panel-pro; nginx -t && systemctl reload nginx
+sleep 2
+if ! curl -fsS http://127.0.0.1:3000/health >/dev/null; then echo "Update failed, rollback"; rsync -a "$OLD/backend" "$OLD/frontend" "$OLD/scripts" "$OLD/systemd" "$APP/"; systemctl restart multi-panel-pro; exit 1; fi
+echo "Update OK. Backup: $BACK"

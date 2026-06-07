@@ -1,0 +1,8 @@
+{
+  "id": "wordpress-site",
+  "name": "Wordpress Site",
+  "type": "wordpress",
+  "description": "WordPress starter",
+  "repoUrl": "https://github.com/example/wordpress-site.git",
+  "requiresDatabase": true
+}
